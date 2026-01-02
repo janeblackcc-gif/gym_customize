@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中山大学体育场馆预订系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <img src="image/logo.png" alt="中山大学Logo" class="logo">
+            <h1 class="title desktop-only">体育场馆管理与预约系统</h1>
+            <div class="spacer"></div>
+            <div class="user-info">
+                <span class="user-name desktop-only">李庚泽</span>
+                <span class="user-points desktop-only">运动时: 390.00 元</span>
+                <button class="recharge-btn">我的账号</button>
+                <button class="logout-btn">登出</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="content-images" style="text-align: center;">
+                    <img src="image/ma1.png" alt="体育场馆图片" width="300"
+                         style="display: block; margin: 0 auto 16px;">
+                    <img src="image/ma2.png" alt="体育场馆图片" width="300"
+                         style="display: block; margin: -8px auto 0;">
+                </div>
+            </div>
+        </main>
+    </div>
+        <div class="main2" style="text-align:center; margin: -24px 0 25px 0;">
+        <img src="image/main2.png" alt="页面底部图片2" width = "340">
+    </div>
+    <div class="lower" style="text-align:center; margin: -24px 0 12px 0;">
+        <img src="image/lower.jpg" alt="页面底部图片" style="max-width:100%;height:auto;">
+    </div>
+
+<script>
+                    // 添加"我的账号"按钮点击事件
+            const accountBtn = document.querySelector('.recharge-btn');
+            accountBtn.addEventListener('click', function() {
+                window.location.href = 'account.html'; 
+            });
+
+            // 添加"登出"按钮点击事件
+            const logoutBtn = document.querySelector('.logout-btn');
+            logoutBtn.addEventListener('click', function() {
+                window.location.href = 'account_swim.html'; 
+            });
+
+</script>
+</body>
+</html>

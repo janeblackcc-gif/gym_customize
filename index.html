@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中山大学体育场馆预订系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <img src="image/logo.png" alt="中山大学Logo" class="logo">
+            <h1 class="title desktop-only">体育场馆管理与预约系统</h1>
+            <div class="spacer"></div>
+            <div class="user-info">
+                <span class="user-name desktop-only">李庚泽</span>
+                <span class="user-points desktop-only">运动时: 390.00 元</span>
+                <button class="recharge-btn">我的账号</button>
+                <button class="logout-btn">登出</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="content-header">
+                    <h2 class="page-title">场地选择</h2>
+                    <button class="btn btn-primary">
+                        <img src="image/home.png" alt="主页" style="margin-right: 4px; margin-top:-4px; height: 20px; vertical-align: middle;">返回
+                    </button>
+                </div>
+                <div class="content-grid">
+                    <div class="venue-selection">
+                        <div class="venue-info">
+                            <img src="image/gym.jpg" alt="场馆" class="venue-image">
+                            <div>
+                                <h3 class="venue-name">深圳校区健身房</h3>
+                                <p class="venue-location">深圳校区体育馆馆</p>
+                                <p class="venue-location"></p>
+                            </div>
+                        </div>
+                        <div class="venue-actions">
+                            <button class="btn btn-primary">候补排队</button>
+                        </div>
+                        <div class="date-selector">
+                            <div class="date-item selected">
+                                <div class="date-day">星期五</div>
+                                <div class="date-number">03-21</div>
+                                <div class="date-available">-1</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-day">星期六</div>
+                                <div class="date-number">03-22</div>
+                                <div class="date-available">-3</div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-day">星期日</div>
+                                <div class="date-number">03-23</div>
+                                <div class="date-available">48</div>
+                            </div>
+                        </div>
+                        <div class="time-slot-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="max-width: 150px; width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">场次/场地</th>
+                                        <th style="min-width: 50px;">场地1</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">12:30-14:00</td>
+                                        <td style="min-width: 100px;">
+                                            <span class="text-status">无法选择</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">14:00-16:00</td>
+                                        <td style="min-width: 100px;"><button disabled class="slot-btn sold">已约</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">16:00-18:00</td>
+                                        <td style="min-width: 100px;"><button disabled class="slot-btn sold">已约</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">18:00-20:00</td>
+                                        <td style="min-width: 100px;"><button disabled class="slot-btn sold">已约</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">20:00-22:00</td>
+                                        <td style="min-width: 100px;"><button disabled class="slot-btn sold">已约</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="sidebar">
+                        <div class="my-bookings">
+                            <h3 class="sidebar-title">我的预约</h3>
+                            <ul class="booking-list">
+                                <li class="booking-item">
+                                    <div class="booking-venue">深圳校区健身房-场地1</div>
+                                    <div class="booking-date">2025年3月26日 06:00 PM - 08:00 PM</div>
+                                    <div class="booking-actions">
+                                        <button class="btn-small btn-cancel">取消预约</button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="history-bookings">
+                            <h3 class="sidebar-title">历史预约</h3>
+                            <ul class="booking-list">
+                                <li class="booking-item">
+                                    <div class="booking-venue">深圳校区健身房-场地1</div>
+                                    <div class="booking-date">2025年3月18日 06:00 PM - 08:00 PM</div>
+                                </li>
+                                <li class="booking-item">
+                                    <div class="booking-venue">深圳校区健身房-场地1</div>
+                                    <div class="booking-date">2025年3月20日 06:00 PM - 08:00 PM</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 更新日期选择器中的日期
+            function updateDateSelector() {
+                const today = new Date();
+                const dateItems = document.querySelectorAll('.date-item');
+                
+                // 星期名称
+                const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+                
+                // 设置三天的日期
+                for (let i = 0; i < Math.min(3, dateItems.length); i++) {
+                    const date = new Date(today);
+                    date.setDate(date.getDate() + i);
+                    
+                    const element = dateItems[i];
+                    const dayName = element.querySelector('.date-day');
+                    const dateNumber = element.querySelector('.date-number');
+                    const dateAvailable = element.querySelector('.date-available');
+                    
+                    dayName.textContent = weekdays[date.getDay()];
+                    dateNumber.textContent = (date.getMonth() + 1).toString().padStart(2, '0') + '-' + 
+                                            date.getDate().toString().padStart(2, '0');
+                    
+                    // 设置可用数量为0
+                    dateAvailable.textContent = "0";
+                }
+                
+                // 第一个选项为选中状态
+                dateItems[0].classList.add('selected');
+                for(let i = 1; i < dateItems.length; i++) {
+                    dateItems[i].classList.remove('selected');
+                }
+            }
+            
+            // 按周计划生成预约文本
+            function getBookingTimeByWeekday(day) {
+                switch(day) {
+                    case 1: // 周一
+                    case 5: // 周五
+                        return "20:00 - 22:00";
+                    case 2: // 周二
+                    case 4: // 周四
+                        return "20:00 - 22:00";
+                    case 3: // 周三
+                        return "20:00 - 22:00";
+                    case 6 : case 0: // 周六
+                        return "20:00 - 22:00";
+                    default:
+                        return "20:00 - 22:00"; // 其他日期默认时段
+                }
+            }
+            
+            // 更新预约日期
+            function updateBookings() {
+                const today = new Date();
+                
+                // 获取DOM元素
+                const myBookingsList = document.querySelector('.my-bookings .booking-list');
+                const historyBookingsList = document.querySelector('.history-bookings .booking-list');
+                
+                // 1. 清空现有列表
+                myBookingsList.innerHTML = '';
+                historyBookingsList.innerHTML = '';
+
+                // 2. 设置 "我的预约" 为【今天】的信息
+                const todayItem = document.createElement('li');
+                todayItem.className = 'booking-item';
+                todayItem.innerHTML = `
+                    <div class="booking-venue">深圳校区健身房-场地1</div>
+                    <div class="booking-date">
+                        ${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日
+                        ${getBookingTimeByWeekday(today.getDay())}
+                    </div>
+                    <div class="booking-actions">
+                        <button class="btn-small btn-cancel">取消预约</button>
+                    </div>
+                `;
+                myBookingsList.appendChild(todayItem);
+
+                // 3. 设置 "历史预约" 为空状态文字
+                // 这里使用了内联样式来匹配你截图中的灰色文字效果
+                historyBookingsList.innerHTML = `
+                    <div style="color: #666; font-size: 16px; padding: 10px 0;">
+                        您没有历史预约
+                    </div>
+                `;
+            }
+            
+            /**
+             * 解析表格中的时间段与当前时间进行比较，过期则显示“无法选择”，否则“已约”。
+             */
+            function updateTimeSlotStatus() {
+                const now = new Date();
+                const currentHours = now.getHours() + now.getMinutes() / 60; // 以小数计当前时间
+                
+                // 获取所有时间段行
+                const slotRows = document.querySelectorAll('.time-slot-table tbody tr');
+                
+                slotRows.forEach((row) => {
+                    const timeCol = row.querySelector('td'); 
+                    if (!timeCol) return;
+
+                    // 提取表格中的时间段文本，如 "14:00-16:00"
+                    const timeRange = timeCol.textContent.trim();
+                    const [start, end] = timeRange.split('-'); // [ "14:00", "16:00" ]
+                    if (!start || !end) return;
+
+                    // 分别转成小时小数
+                    const startHour = parseFloat(start.split(':')[0]) + parseFloat(start.split(':')[1] || 0) / 60;
+                    const endHour = parseFloat(end.split(':')[0]) + parseFloat(end.split(':')[1] || 0) / 60;
+
+                    // 查找对应按钮(假设只有一个按钮slot-btn)
+                    const slotBtn = row.querySelector('.slot-btn');
+                    if (!slotBtn) return;
+
+                    // 当前时间大于或等于这个场次结束时间 => 无法选择
+                    if (currentHours >= endHour) {
+                        slotBtn.outerHTML = '<span class="text-status">无法选择</span>';
+                    } else {
+                        slotBtn.textContent = '已约';
+                        slotBtn.disabled = false;
+                    }
+                });
+            }
+
+            /**
+             * 根据选中的日期更新时间段表格
+             */
+            function updateTimeSlots() {
+                // 获取当前选中的日期项
+                const selectedDateItem = document.querySelector('.date-item.selected');
+                if (!selectedDateItem) return;
+                
+                // 获取日期文本和星期几
+                const dayName = selectedDateItem.querySelector('.date-day').textContent;
+                const dateText = selectedDateItem.querySelector('.date-number').textContent;
+                
+                // 获取时间表格的tbody
+                const tableBody = document.querySelector('.time-slot-table tbody');
+                if (!tableBody) return;
+                
+                // 清空现有行
+                tableBody.innerHTML = '';
+                
+                // 根据星期几决定时间段
+                let timeSlots = [];
+                if (dayName === '星期六' || dayName === '星期日') {
+                    // 周末时间段
+                    timeSlots = [
+                        '10:00-12:00',
+                        '14:00-16:00',
+                        '16:00-18:00',
+                        '18:00-20:00',
+                        '20:00-22:00'
+                    ];
+                } else if (dayName === '星期一' || dayName === '星期五') {
+                    // 工作日时间段，移除12:30-14:00
+                    timeSlots = [
+                        '12:30-14:00',
+                        '14:00-16:00',
+                        '16:00-18:00',
+                        '18:00-20:00',
+                        '20:00-22:00'
+                    ];
+                }else {
+                    // 工作日时间段，移除12:30-14:00
+                    timeSlots = [
+                        '14:00-16:00',
+                        '16:00-18:00',
+                        '18:00-20:00',
+                        '20:00-22:00'
+                    ];
+                }
+                
+                // 创建时间段行
+                timeSlots.forEach(slot => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="min-width: 150px; position: sticky; left: 0px; background: white; z-index: 1;">${slot}</td>
+                        <td style="min-width: 100px;">
+                            <button disabled class="slot-btn sold">已约</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+                
+                // 更新时间段状态
+                updateTimeSlotStatus();
+            }
+
+            // 添加"我的账号"按钮点击事件
+            const accountBtn = document.querySelector('.recharge-btn');
+            accountBtn.addEventListener('click', function() {
+                window.location.href = 'account.html'; 
+            });
+
+            // 添加"登出"按钮点击事件
+            const logoutBtn = document.querySelector('.logout-btn');
+            logoutBtn.addEventListener('click', function() {
+                window.location.href = 'account_swim.html'; 
+            });
+
+            //添加"返回"按钮点击事件
+            const homeBtn = document.querySelector('.btn-primary');
+            homeBtn.addEventListener('click', function() {
+                window.location.href = 'main.html'; 
+            });
+            
+            // 执行更新
+            updateDateSelector();
+            updateTimeSlots(); // 根据默认选中的日期更新时间段
+            updateBookings();
+            updateTimeSlotStatus();
+
+            // 添加日期选项点击事件
+            const dateItems = document.querySelectorAll('.date-item');
+            dateItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 更新选中状态
+                    dateItems.forEach(i => i.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    // 更新时间段表格
+                    updateTimeSlots();
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
